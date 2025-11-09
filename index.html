@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KASIR</title>
+  </head>
+  <body>
+    <center>
+      <form action="kasir">
+        <h1>PROGRAM KASIR</h1>
+        <label for="harga">Harga Barang : </label><br />
+        <input type="number" id="harga" /><br /><br />
+
+        <label for="jumblah">Jumblah : </label><br />
+        <input type="number" id="jumblah" /><br /><br />
+
+        <input type="button" value="TOTALKAN" onclick="kasir()" /><br /><br />
+
+        <label for="total">Total : </label><br />
+        <p id="total"></p>
+      </form>
+
+      <script>
+        function kasir() {
+          const harga = parseFloat(document.getElementById("harga").value);
+          const jumblah = parseFloat(document.getElementById("jumblah").value);
+          let total = harga * jumblah;
+
+          if (total > 100000) {
+            total = total - total * 0.1;
+          }
+
+          document.getElementById("total").innerHTML =
+            "Rp " + total.toLocaleString();
+        }
+      </script>
+    </center>
+  </body>
+</html>
